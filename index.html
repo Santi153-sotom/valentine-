@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💘</title>
+
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        animation: float 2s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    button {
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    #yes {
+        background: #ff4d6d;
+        color: white;
+        font-size: 22px;
+        padding: 18px 35px;
+        z-index: 2;
+    }
+
+    #no {
+        background: #d3d3d3;
+        font-size: 18px;
+        padding: 15px 25px;
+        position: absolute;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? 💖</h1>
+
+<button id="yes">Yes ❤️</button>
+<button id="no">No 💔</button>
+
+<script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+
+    let yesSize = 22;
+
+    function moveNo() {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+
+        
+        yesSize += 8;
+        yesBtn.style.fontSize = yesSize + "px";
+        yesBtn.style.padding = yesSize + "px";
+
+     
+        if (yesSize > 120) {
+            yesBtn.style.position = "fixed";
+            yesBtn.style.top = "0";
+            yesBtn.style.left = "0";
+            yesBtn.style.width = "100vw";
+            yesBtn.style.height = "100vh";
+            yesBtn.style.borderRadius = "0";
+            yesBtn.style.display = "flex";
+            yesBtn.style.justifyContent = "center";
+            yesBtn.style.alignItems = "center";
+            yesBtn.style.textAlign = "center";
+            yesBtn.innerHTML = "Yeyyy 🥰💖<br>Thank youuu!<br>See you soon 😘";
+        }
+    }
+
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("click", moveNo);
+
+    yesBtn.addEventListener("click", () => {
+        document.body.innerHTML = `
+            <h1 style="font-size:3rem;">
+                YAAAY!!! 💘🥰<br>
+                See you on Valentine’s Day 💐
+            </h1>
+        `;
+    });
+
+  
+    moveNo();
+</script>
+
+</body>
+</html>
